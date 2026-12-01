@@ -1,13 +1,26 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"1.5",
-   "Default View_TopLeft":"-519,-554",
+   "Default View_ScaleFactor":"1.30254",
+   "Default View_TopLeft":"-355,-7",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.7.1 2023-07-26 3bc4126617 VDI=43 GEI=38 GUI=JA:21.0
 #  -string -flagsOSRD
-preplace inst blk_mem_gen_0 -pg 1 -lvl 1 -x 120 -y -150 -defaultsOSRD
-levelinfo -pg 1 0 120 220
-pagesize -pg 1 -db -bbox -sgen 0 -300 240 120
+preplace inst blk_mem_gen_0 -pg 1 -lvl 2 -x 580 -y 606 -defaultsOSRD -resize 156 270
+preplace inst blk_mem_gen_1 -pg 1 -lvl 2 -x 580 -y 140 -defaultsOSRD
+preplace inst memory_wraper_0 -pg 1 -lvl 1 -x 230 -y 160 -defaultsOSRD
+preplace netloc memory_wraper_0_addra_0 1 1 1 410 80n
+preplace netloc memory_wraper_0_clka_0 1 1 1 470 70n
+preplace netloc memory_wraper_0_dina_0 1 1 1 480 110n
+preplace netloc memory_wraper_0_wea_0 1 1 1 480 130n
+preplace netloc memory_wraper_0_addrb_0 1 1 1 480 150n
+preplace netloc blk_mem_gen_1_doutb 1 0 2 70 310 480J
+preplace netloc memory_wraper_0_addra_1 1 1 1 410 170n
+preplace netloc memory_wraper_0_dina_1 1 1 1 400 190n
+preplace netloc memory_wraper_0_wea_1 1 1 1 390 210n
+preplace netloc memory_wraper_0_addrb_1 1 1 1 380 230n
+preplace netloc blk_mem_gen_0_doutb 1 0 2 80 696 NJ
+levelinfo -pg 1 0 230 580 680
+pagesize -pg 1 -db -bbox -sgen -160 -110 800 810
 "
 }
-
+0

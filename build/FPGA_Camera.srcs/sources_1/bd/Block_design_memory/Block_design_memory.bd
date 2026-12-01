@@ -10,17 +10,22 @@
       "tool_version": "2024.1"
     },
     "design_tree": {
-      "blk_mem_gen_0": ""
+      "blk_mem_gen_0": "",
+      "blk_mem_gen_1": "",
+      "memory_wraper_0": ""
     },
     "components": {
       "blk_mem_gen_0": {
         "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
         "ip_revision": "8",
-        "xci_name": "Block_design_memory_blk_mem_gen_0_0",
-        "xci_path": "ip\\Block_design_memory_blk_mem_gen_0_0\\Block_design_memory_blk_mem_gen_0_0.xci",
+        "xci_name": "Block_design_memory_blk_mem_gen_0_1",
+        "xci_path": "ip\\Block_design_memory_blk_mem_gen_0_1\\Block_design_memory_blk_mem_gen_0_1.xci",
         "inst_hier_path": "blk_mem_gen_0",
         "parameters": {
           "Enable_A": {
+            "value": "Always_Enabled"
+          },
+          "Enable_B": {
             "value": "Always_Enabled"
           },
           "Memory_Type": {
@@ -36,6 +41,201 @@
             "value": "Stand_Alone"
           }
         }
+      },
+      "blk_mem_gen_1": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "ip_revision": "8",
+        "xci_name": "Block_design_memory_blk_mem_gen_0_2",
+        "xci_path": "ip\\Block_design_memory_blk_mem_gen_0_2\\Block_design_memory_blk_mem_gen_0_2.xci",
+        "inst_hier_path": "blk_mem_gen_1",
+        "parameters": {
+          "Enable_A": {
+            "value": "Always_Enabled"
+          },
+          "Enable_B": {
+            "value": "Always_Enabled"
+          },
+          "Memory_Type": {
+            "value": "Simple_Dual_Port_RAM"
+          },
+          "Write_Depth_A": {
+            "value": "2304"
+          },
+          "Write_Width_A": {
+            "value": "12"
+          },
+          "use_bram_block": {
+            "value": "Stand_Alone"
+          }
+        }
+      },
+      "memory_wraper_0": {
+        "vlnv": "xilinx.com:module_ref:memory_wraper:1.0",
+        "ip_revision": "1",
+        "xci_name": "Block_design_memory_memory_wraper_0_0",
+        "xci_path": "ip\\Block_design_memory_memory_wraper_0_0\\Block_design_memory_memory_wraper_0_0.xci",
+        "inst_hier_path": "memory_wraper_0",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "memory_wraper",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "doutb_0": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "doutb_1": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "write_addr": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "read_addr": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "write_data": {
+            "direction": "I",
+            "left": "11",
+            "right": "0"
+          },
+          "write_enable": {
+            "direction": "I"
+          },
+          "selector": {
+            "direction": "I"
+          },
+          "clk": {
+            "type": "clk",
+            "direction": "I"
+          },
+          "clk_out": {
+            "direction": "O"
+          },
+          "addra_0": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "dina_0": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "wea_0": {
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          },
+          "addrb_0": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "addra_1": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "dina_1": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "wea_1": {
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          },
+          "addrb_1": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          },
+          "read_data": {
+            "direction": "O",
+            "left": "11",
+            "right": "0"
+          }
+        }
+      }
+    },
+    "nets": {
+      "blk_mem_gen_0_doutb": {
+        "ports": [
+          "blk_mem_gen_0/doutb",
+          "memory_wraper_0/doutb_1"
+        ]
+      },
+      "blk_mem_gen_1_doutb": {
+        "ports": [
+          "blk_mem_gen_1/doutb",
+          "memory_wraper_0/doutb_0"
+        ]
+      },
+      "memory_wraper_0_addra_0": {
+        "ports": [
+          "memory_wraper_0/addra_0",
+          "blk_mem_gen_1/addra"
+        ]
+      },
+      "memory_wraper_0_addra_1": {
+        "ports": [
+          "memory_wraper_0/addra_1",
+          "blk_mem_gen_0/addra"
+        ]
+      },
+      "memory_wraper_0_addrb_0": {
+        "ports": [
+          "memory_wraper_0/addrb_0",
+          "blk_mem_gen_1/addrb"
+        ]
+      },
+      "memory_wraper_0_addrb_1": {
+        "ports": [
+          "memory_wraper_0/addrb_1",
+          "blk_mem_gen_0/addrb"
+        ]
+      },
+      "memory_wraper_0_clka_0": {
+        "ports": [
+          "memory_wraper_0/clk_out",
+          "blk_mem_gen_1/clka",
+          "blk_mem_gen_0/clka",
+          "blk_mem_gen_0/clkb",
+          "blk_mem_gen_1/clkb"
+        ]
+      },
+      "memory_wraper_0_dina_0": {
+        "ports": [
+          "memory_wraper_0/dina_0",
+          "blk_mem_gen_1/dina"
+        ]
+      },
+      "memory_wraper_0_dina_1": {
+        "ports": [
+          "memory_wraper_0/dina_1",
+          "blk_mem_gen_0/dina"
+        ]
+      },
+      "memory_wraper_0_wea_0": {
+        "ports": [
+          "memory_wraper_0/wea_0",
+          "blk_mem_gen_1/wea"
+        ]
+      },
+      "memory_wraper_0_wea_1": {
+        "ports": [
+          "memory_wraper_0/wea_1",
+          "blk_mem_gen_0/wea"
+        ]
       }
     }
   }
