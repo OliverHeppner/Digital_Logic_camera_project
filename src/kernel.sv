@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module Brightest_Dimest(
+module kernel(
     input logic CLK,
     input logic [11:0] currentPixelvalue,
     input logic [11:0] Pos1,
