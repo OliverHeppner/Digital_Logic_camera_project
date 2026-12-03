@@ -34,7 +34,7 @@ https://setosa.io/ev/image-kernels/
 
 */
 
-logic [2:0] state = 0;
+logic [1:0] state = 0;
 logic [7:0] counter = 0;
 logic latch = 0;
 
@@ -44,7 +44,7 @@ always_ff @(posedge CLK) begin
     
         default: state = 000;
     
-        3'b000: begin //move cursor and wait
+        2'b00: begin //move cursor and wait
         
             // move between rows/cols
             currentPixelX <= currentPixelX + 1;
@@ -72,25 +72,25 @@ always_ff @(posedge CLK) begin
             end
         end
         
-        3'b001: ; // grab pixel values from memory
+        2'b01: ; // grab pixel values from memory
         
-        3'b010: ; // do calculations
+        2'b10: begin // do calculations
         
-        3'b011: begin //wait
+            changedPixelvalue <= (Pos2 * -1) + (Pos4 * -1) + (currentPixelvalue * 5) + (Pos5 * -1) + (Pos7 * -1);
+            valid <= 1;
         
+        end
+        
+        2'b11: begin //wait
+            
             counter <= counter + 1;
             
             if (counter >= 100) begin
                 counter <= 0;
                 state <= state + 1;
+                valid = 0;
             end
-        end
-        
-        3'b100: begin //write next frame pixel values to memory
-            
-            //do the actual writing
-        
-        end
+        end    
     endcase
 end
 
