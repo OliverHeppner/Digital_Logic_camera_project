@@ -1,6 +1,0 @@
-
-
-
-module drawing();
-
-endmodule
