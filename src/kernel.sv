@@ -13,8 +13,11 @@ module kernel(
     input logic [11:0] Pos8,
     
     output logic [11:0] changedPixelvalue,
+    output logic [5:0] changedPixelX,
+    output logic [5:0] changedPixelY,
+    output logic valid,
     
-    input logic startwrite // state machine waits to start writing the next frame until this goes high
+    input logic startFrame // state machine waits to start writing the next frame until this goes high
 );
 
 logic [5:0] currentPixelX = 0; // represents column of the currently selected pixel
@@ -33,6 +36,7 @@ https://setosa.io/ev/image-kernels/
 
 logic [2:0] state = 0;
 logic [7:0] counter = 0;
+logic latch = 0;
 
 always_ff @(posedge CLK) begin
 
@@ -40,11 +44,29 @@ always_ff @(posedge CLK) begin
     
         default: state = 000;
     
-        3'b000: begin //wait
+        3'b000: begin //move cursor and wait
+        
+            // move between rows/cols
+            currentPixelX <= currentPixelX + 1;
+            
+            if (startFrame == 1) begin // if startFrame goes high, unlatch the system and allow the cursor to start writing again
+                latch <= 0;
+            end
+              
+            if (currentPixelX == 49) begin // if we're at the end of a row, move to the next one
+                currentPixelX <= 0;
+                currentPixelY <= currentPixelY + 1;
+            end
+            
+            if (currentPixelY == 49) begin // if we've written to all of the next state pixels, go back to (0,0) and wait for startWrite to go high before continuing
+                currentPixelX <= 0;
+                currentPixelY <= 0;
+                latch <= 1;
+            end
         
             counter <= counter + 1;
             
-            if (counter >= 100) begin
+            if (counter >= 100 && !latch) begin
                 counter <= 0;
                 state <= state + 1;
             end
@@ -68,17 +90,6 @@ always_ff @(posedge CLK) begin
             
             //do the actual writing
         
-            // move between rows/cols
-            currentPixelX <= currentPixelX + 1;
-                
-            if (currentPixelX == 49) begin // if we're at the end of a row, move to the next one
-                currentPixelX <= 0;
-                currentPixelY <= currentPixelY + 1;
-            end
-            
-            if (currentPixelY == 49) begin
-            
-            end    
         end
     endcase
 end
