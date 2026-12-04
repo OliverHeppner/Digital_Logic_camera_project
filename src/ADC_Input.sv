@@ -25,10 +25,12 @@ module ADC_Input(
         .drdy_out(drdy), // is data ready?
         .eoc_out(eoc), //tied to den_in
         .busy_out(), //unused
-        .channel_out(), //unused
+        .channel_out(),
         .eos_out(), //unused
         .alarm_out() //unused
     );
+
+    logic [4:0] adc_channel;
 
     always_ff @(posedge CLK) begin // this extracts the 12 bit output assuming that the reset pin isn't being used
         if (reset) begin

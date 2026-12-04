@@ -9,12 +9,12 @@
       "component_parameters": {
         "Component_Name": [ { "value": "xadc_wiz", "resolve_type": "user", "usage": "all" } ],
         "INTERFACE_SELECTION": [ { "value": "ENABLE_DRP", "resolve_type": "user", "usage": "all" } ],
-        "SIM_FILE_SEL": [ { "value": "Default", "resolve_type": "user", "usage": "all" } ],
+        "SIM_FILE_SEL": [ { "value": "Default", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
         "SIM_FILE_REL_PATH": [ { "value": "./", "resolve_type": "user", "enabled": false, "usage": "all" } ],
-        "NUM_WAVE": [ { "value": "1", "resolve_type": "user", "format": "long", "enabled": false, "usage": "all" } ],
-        "SIM_FILE_NAME": [ { "value": "design", "resolve_type": "user", "usage": "all" } ],
-        "WAVEFORM_TYPE": [ { "value": "CONSTANT", "resolve_type": "user", "usage": "all" } ],
-        "STIMULUS_FREQ": [ { "value": "1.0", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
+        "NUM_WAVE": [ { "value": "10", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "SIM_FILE_NAME": [ { "value": "design", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
+        "WAVEFORM_TYPE": [ { "value": "SIN", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
+        "STIMULUS_FREQ": [ { "value": "100", "value_src": "user", "resolve_type": "user", "format": "float", "usage": "all" } ],
         "TIMING_MODE": [ { "value": "Continuous", "resolve_type": "user", "usage": "all" } ],
         "STARTUP_CHANNEL_SELECTION": [ { "value": "single_channel", "resolve_type": "user", "usage": "all" } ],
         "XADC_STARUP_SELECTION": [ { "value": "single_channel", "resolve_type": "user", "usage": "all" } ],
@@ -60,7 +60,7 @@
         "VCCPAUX_ALARM_UPPER": [ { "value": "1.8", "resolve_type": "user", "format": "float", "usage": "all" } ],
         "VCCDDRO_ALARM_LOWER": [ { "value": "1.15", "resolve_type": "user", "format": "float", "usage": "all" } ],
         "VCCDDRO_ALARM_UPPER": [ { "value": "1.25", "resolve_type": "user", "format": "float", "usage": "all" } ],
-        "SINGLE_CHANNEL_SELECTION": [ { "value": "TEMPERATURE", "resolve_type": "user", "usage": "all" } ],
+        "SINGLE_CHANNEL_SELECTION": [ { "value": "VP_VN", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
         "SINGLE_CHANNEL_ENABLE_CALIBRATION": [ { "value": "true", "resolve_type": "user", "format": "bool", "usage": "all" } ],
         "BIPOLAR_OPERATION": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ],
         "SINGLE_CHANNEL_ACQUISITION_TIME": [ { "value": "false", "resolve_type": "user", "format": "bool", "usage": "all" } ],
@@ -199,7 +199,7 @@
         "C_HAS_VCCPINT_ALARM": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_HAS_VCCPAUX_ALARM": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_HAS_VCCDDRO_ALARM": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "C_CONFIGURATION_R0": [ { "value": "0", "resolve_type": "generated", "format": "long", "usage": "all" } ],
+        "C_CONFIGURATION_R0": [ { "value": "3", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_CONFIGURATION_R1": [ { "value": "12719", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_CONFIGURATION_R2": [ { "value": "1024", "resolve_type": "generated", "format": "long", "usage": "all" } ],
         "C_ALARM_LIMIT_R0": [ { "value": "46573", "resolve_type": "generated", "format": "long", "usage": "all" } ],
@@ -346,5 +346,5 @@
       }
     }
   },
-  "checksum": "7a1ba8ab"
+  "checksum": "d577178c"
 }
