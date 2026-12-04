@@ -1,7 +1,7 @@
 
 // Main block will link all other blcoks togather
 
-module Main(
+module top(
     input logic clk,
     input logic rst,
 
