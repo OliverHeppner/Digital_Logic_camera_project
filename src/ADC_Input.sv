@@ -12,7 +12,7 @@ module ADC_Input(
     logic eoc;
     logic drdy;
 
-    xadc_wiz_sv ADC (
+    xadc_wiz ADC (
         .dclk_in(CLK), //CLK
         .reset_in(reset), // reset pin
         .vp_in(analog_p), // analog +

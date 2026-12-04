@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GenRun Id="HDMI_data_synth_1" LaunchPart="xc7s50csga324-1" LaunchTime="1796422595">
+  <File Type="PA-TCL" Name="HDMI_data.tcl"/>
+  <File Type="REPORTS-TCL" Name="HDMI_data_reports.tcl"/>
+  <File Type="RDS-RDS" Name="HDMI_data.vds"/>
+  <File Type="RDS-PROPCONSTRS" Name="HDMI_data_drc_synth.rpt"/>
+  <File Type="RDS-UTIL" Name="HDMI_data_utilization_synth.rpt"/>
+  <File Type="RDS-UTIL-PB" Name="HDMI_data_utilization_synth.pb"/>
+  <File Type="RDS-DCP" Name="HDMI_data.dcp"/>
+  <File Type="VDS-TIMINGSUMMARY" Name="HDMI_data_timing_summary_synth.rpt"/>
+  <File Type="VDS-TIMING-PB" Name="HDMI_data_timing_summary_synth.pb"/>
+  <FileSet Name="sources" Type="BlockSrcs" RelSrcDir="$PSRCDIR/HDMI_data" RelGenDir="$PGENDIR/HDMI_data">
+    <File Path="$PSRCDIR/sources_1/ip/HDMI_data/HDMI_data.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="HDMI_data"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="constrs_in" Type="BlockSrcs" RelSrcDir="$PSRCDIR/HDMI_data" RelGenDir="$PGENDIR/HDMI_data">
+    <File Path="$PSRCDIR/sources_1/ip/HDMI_data/HDMI_data.xci">
+      <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <Config>
+      <Option Name="TopModule" Val="HDMI_data"/>
+      <Option Name="UseBlackboxStub" Val="1"/>
+    </Config>
+  </FileSet>
+  <FileSet Name="utils" Type="Utils" RelSrcDir="$PSRCDIR/utils_1" RelGenDir="$PGENDIR/utils_1">
+    <Filter Type="Utils"/>
+    <Config>
+      <Option Name="TopAutoSet" Val="TRUE"/>
+    </Config>
+  </FileSet>
+  <Strategy Version="1" Minor="2">
+    <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+      <Desc>Vivado Synthesis Defaults</Desc>
+    </StratHandle>
+    <Step Id="synth_design"/>
+  </Strategy>
+</GenRun>

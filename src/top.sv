@@ -18,27 +18,62 @@ module Main #(
     output logic [2:0] hdmi_tx_p
 );
 
-    //access memory 
-
-    logic [11:0] read_addres;
-    logic [11:0] write_addres;
-    logic [11:0] read_data;
-    logic [11:0] write_data;
-    logic write_selector;
-    logic module_selector;
-
-    memory_wraper memory_interface(
-        .write_addr(write_addres),
-        .read_addr(read_addres),
-        .write_data(write_data),
-        .read_data(read_data),
-        .write_enable(write_selector),
-        .selector(selector),
-        .clk(clk)
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////                                                                                                    ////
+    ////                                          MEMEORY                                                   ////
+    ////                                                                                                    ////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    
+    // Input frame
+    
+    logic FRAME_enable_A;
+    logic FRAME_write_enable;
+    
+    logic [11:0] FRAME_write_address;
+    logic [11:0] FRAME_read_address;
+    
+    logic [23:0] FRAME_write_data;
+    logic [23:0] FRAME_read_data;
+    
+    HDMI_data_sv FRAME_data (
+      .clka(clk), // input wire clka
+      .ena(FRAME_enable_A), // input wire ena
+      .wea(FRAME_write_enable), // input wire [0:0] wea
+      .addra(FRAME_write_address), // input wire [11:0] addra
+      .dina(FRAME_write_data), // input wire [23:0] dina
+      .clkb(clk), // input wire clkb
+      .addrb(FRAME_read_address), // input wire [11:0] addrb
+      .doutb(FRAME_read_data) // output wire [23:0] doutb
     );
     
+    // HDMI memeory
+    
+    logic HDMI_enable_A;
+    logic HDMI_write_enable;
+    
+    logic [11:0] HDMI_write_address;
+    logic [11:0] HDMI_read_address;
+    
+    logic [23:0] HDMI_write_data;
+    logic [23:0] HDMI_read_data;
+    
+    HDMI_data_sv HDMI_data (
+      .clka(clk), // input wire clka
+      .ena(HDMI_enable_A), // input wire ena
+      .wea(HDMI_write_enable), // input wire [0:0] wea
+      .addra(HDMI_write_address), // input wire [11:0] addra
+      .dina(HDMI_write_data), // input wire [23:0] dina
+      .clkb(clk), // input wire clkb
+      .addrb(HDMI_read_address), // input wire [11:0] addrb
+      .doutb(HDMI_read_data) // output wire [23:0] doutb
+    );
 
-
+    
+    
+    
     //kernel
 
     logic [5:0] currentPixelX; // represents column of the currently selected pixel
