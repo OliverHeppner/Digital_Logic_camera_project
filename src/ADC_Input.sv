@@ -5,7 +5,7 @@ module ADC_Input(
     input logic analog_n,
 
     output logic [11:0] adc_data, // the 12 bit data
-    output logic adc_valid // tells you whether data is ready and current
+    output logic adc_valid // asserted with each newly registered ADC result
 );
 
     logic [15:0] adc_raw;
@@ -25,14 +25,13 @@ module ADC_Input(
         .drdy_out(drdy), // is data ready?
         .eoc_out(eoc), //tied to den_in
         .busy_out(), //unused
-        .channel_out(),
+        .channel_out(), //unused
         .eos_out(), //unused
         .alarm_out() //unused
     );
 
-    logic [4:0] adc_channel;
-
-    always_ff @(posedge CLK) begin // this extracts the 12 bit output assuming that the reset pin isn't being used
+    // Register data and valid together; Camera_Input consumes both on the next CLK edge.
+    always_ff @(posedge CLK) begin
         if (reset) begin
             adc_data  <= 12'b0;
             adc_valid <= 1'b0;
@@ -41,7 +40,7 @@ module ADC_Input(
             adc_valid <= drdy;
 
             if (drdy)
-                adc_data <= adc_raw[15:4]; // the adc spits out 16 bits but we only want the first 12 (the last 4 are junk)
+                adc_data <= adc_raw[15:4]; // the adc spits out 16 bits but we only want the upper 12 bits (the lower 4 are unused)
         end
     end
 
