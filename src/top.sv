@@ -1,9 +1,9 @@
 
 // Main block will link all other blcoks togather
 
-module Main #(
-    parameter logic [5:0] FRAME_WIDTH,
-    parameter logic [5:0] FRAME_HEIGHT
+module Top #(
+    parameter logic [5:0] FRAME_WIDTH = 48,
+    parameter logic [5:0] FRAME_HEIGHT = 48
 )(
     input logic clk,
     input logic rst,
@@ -72,9 +72,13 @@ module Main #(
     );
 
     
-    
-    
-    //kernel
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////                                                                                                    ////
+    ////                                             KERNEL                                                 ////
+    ////                                                                                                    ////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
     logic [5:0] currentPixelX; // represents column of the currently selected pixel
     logic [5:0] currentPixelY; // represents row of the currently selected pixel
@@ -89,6 +93,7 @@ module Main #(
     logic [11:0] Pos6;
     logic [11:0] Pos7;
     logic [11:0] Pos8;
+    logic [11:0] changedPixelvalue;
 
     typedef enum logic [3:0] {
     
@@ -107,7 +112,7 @@ module Main #(
     kernel_memory_state current_memory_state;
     logic [1:0] memory_clk_counter;
 
-    typedef enum [1:0] logic {
+    typedef enum logic [1:0] {
         move_cursor,
         call_memory,
         calculate,
@@ -117,6 +122,10 @@ module Main #(
 
     logic counter;
     logic bounderyPixel;
+    
+    logic startFrame;
+    logic latch;
+    logic [6:0] counter;
 
     always_ff @(posedge clk or rst) begin
         
@@ -125,9 +134,9 @@ module Main #(
                 currentPixelY = 6'b000000;
             end
 
-        case (state)
+        case (kernel_state)
     
-        default: state = move_cursor;
+        default: kernel_state = move_cursor;
     
         move_cursor: begin //move cursor and wait
         
@@ -149,16 +158,10 @@ module Main #(
                 latch <= 1;
             end
 
-            counter <= counter + 1;
-            
-            if (counter >= 100 && !latch) begin
-                counter <= 0;
-                state <= state + 1;
-            end
 
             // check that the pixel is in bounds
             if ((currentPixelX == 0) ||
-                (currnetPixelX == FRAME_WIDTH ) ||
+                (currentPixelX == FRAME_WIDTH ) ||
                 (currentPixelY == 0) ||
                 (currentPixelY == FRAME_HEIGHT)) begin
                     bounderyPixel = 1'b1;
@@ -167,22 +170,22 @@ module Main #(
                 end
 
             // next state
-            state = call_memory;
+            kernel_state <= call_memory;
 
         end
         
         call_memory: begin // grab pixel values from memory
 
-            case (kernel_memory_state) 
+            case (current_memory_state) 
 
                 Pixel_1: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate - 1 ) * FRAME_WIDTH + ( write_pixel_X_coordenate - 1 );
-                        Pos1 <= read_data;
+                        FRAME_read_address <= (currentPixelY - 1 ) * FRAME_WIDTH + ( currentPixelX - 1 );
+                        Pos1 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_2;
+                        current_memory_state <= Pixel_2;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -191,11 +194,11 @@ module Main #(
                 Pixel_2: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate) * FRAME_WIDTH + ( write_pixel_X_coordenate - 1 );
-                        Pos2 <= read_data;
+                        FRAME_read_address <= (currentPixelY) * FRAME_WIDTH + ( currentPixelX - 1 );
+                        Pos2 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_3;
+                        current_memory_state <= Pixel_3;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -204,11 +207,11 @@ module Main #(
                 Pixel_3: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate + 1 ) * FRAME_WIDTH + ( write_pixel_X_coordenate - 1 );
-                        Pos3 <= read_data;
+                        FRAME_read_address <= (currentPixelY + 1 ) * FRAME_WIDTH + ( currentPixelX - 1 );
+                        Pos3 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_4;
+                        current_memory_state <= Pixel_4;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -217,11 +220,11 @@ module Main #(
                 Pixel_4: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate - 1 ) * FRAME_WIDTH + ( write_pixel_X_coordenate);
-                        Pos4 <= read_data;
+                        FRAME_read_address <= (currentPixelY - 1 ) * FRAME_WIDTH + ( currentPixelX);
+                        Pos4 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_5;
+                        current_memory_state <= Pixel_5;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -230,11 +233,11 @@ module Main #(
                 Pixel_5: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate) * FRAME_WIDTH + ( write_pixel_X_coordenate);
-                        currentPixelvalue <= read_data;
+                        FRAME_read_address <= (currentPixelY) * FRAME_WIDTH + ( currentPixelX);
+                        currentPixelvalue <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_6;
+                        current_memory_state <= Pixel_6;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -243,11 +246,11 @@ module Main #(
                 Pixel_6: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate) * FRAME_WIDTH + ( write_pixel_X_coordenate + 1 );
-                        Pos5 <= read_data;
+                        FRAME_read_address <= (currentPixelY) * FRAME_WIDTH + ( currentPixelX + 1 );
+                        Pos5 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_7;
+                        current_memory_state <= Pixel_7;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -256,11 +259,11 @@ module Main #(
                 Pixel_7: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate + 1 ) * FRAME_WIDTH + ( write_pixel_X_coordenate - 1 );
-                        Pos6 <= read_data;
+                        FRAME_read_address <= (currentPixelY + 1 ) * FRAME_WIDTH + ( currentPixelX - 1 );
+                        Pos6 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_8;
+                        current_memory_state <= Pixel_8;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -269,11 +272,11 @@ module Main #(
                 Pixel_8: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate + 1 ) * FRAME_WIDTH + ( write_pixel_X_coordenate);
-                        Pos7 <= read_data;
+                        FRAME_read_address <= (currentPixelY + 1 ) * FRAME_WIDTH + ( currentPixelX);
+                        Pos7 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_9;
+                        current_memory_state <= Pixel_9;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -282,12 +285,12 @@ module Main #(
                 Pixel_9: begin
 
                     if (memory_clk_counter == 2'b00) begin // read from memory
-                        read_addres <= (write_pixel_Y_coordenate + 1 ) * FRAME_WIDTH + ( write_pixel_X_coordenate + 1 );
-                        Pos8 <= read_data;
+                        FRAME_read_address <= (currentPixelY + 1 ) * FRAME_WIDTH + ( currentPixelX + 1 );
+                        Pos8 <= FRAME_read_data;
                     end else if (memory_clk_counter == 2'b00) begin // load next pixel
                         memory_clk_counter <= 2'b00;
-                        kernel_memory_state <= Pixel_1;
-                        state = calculate;
+                        current_memory_state <= Pixel_1;
+                        kernel_state = calculate;
                     end else begin // delay
                         memory_clk_counter <= memory_clk_counter + 2'b00;
                     end
@@ -308,19 +311,17 @@ module Main #(
                     changedPixelvalue = 12'b000000000000;
                 end
                 //write to memory
-                write_addres <= (write_pixel_Y_coordenate) * FRAME_WIDTH + ( write_pixel_X_coordenate)
-                write_data <= changedPixelvalue;
-                write_enable = 1'b1;
+                HDMI_write_address <= (currentPixelY) * FRAME_WIDTH + ( currentPixelX);
+                HDMI_write_data <= changedPixelvalue;
+                HDMI_write_enable <= 1'b1;
             end else if (memory_clk_counter == 2'b11) begin
                 memory_clk_counter <= 2'b00;
-                write_enable = 0'b0;
+                HDMI_write_enable <= 1'b0;
             end else begin
                 //delay
                 memory_clk_counter = 2'b00;
-                state = delay;
+                kernel_state <= delay;
             end
-            // write to memory <==================================================================================================
-
         end
         
         delay: begin //wait
@@ -329,11 +330,59 @@ module Main #(
             
             if (counter >= 100) begin
                 counter <= 0;
-                state <= move_cursor;
+                kernel_state <= move_cursor;
             end
         end    
     endcase
     end
+    
+    
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////                                                                                                    ////
+    ////                                             Video in                                               ////
+    ////                                                                                                    ////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    
+    
+    
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////                                                                                                    ////
+    ////                                             HDMI out                                               ////
+    ////                                                                                                    ////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    
+    import HDMI_info::*;
+    logic pixel_clk;				// Read clock
+    logic [11:0] read_addr;	// Read address
+    logic [11:0] read_data;	// Read data
+
+    HDMI_data (
+        // You use this to write to memory – Data to be displayed
+            .clka  (clkx),		// Can be different clock than 100MHz clock
+            .ena   (1'b1),
+            .wea   (write_enable),
+            .addra (write_addr),
+            .dina  (write_data),
+
+    // Connects to my code – To output to computer display
+            .clkb  (pixel_clk),	// Must use pixel_clock from to_display
+            .addrb (read_addr),
+            .doutb (read_data)
+    );
+
+    HDMout to_display (		// My block – You are instantiating it here
+        .clk       (clk),		// Must be 100MHz clock
+        .pixel_clk (pixel_clk),  	// OUTPUT from HDMout. Input to hdmi_data.
+        .read_addr (read_addr),
+        .read_data (read_data)
+    );  
+
+    
 endmodule
 
 
