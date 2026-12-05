@@ -11,6 +11,7 @@ module Camera_Input(
     input logic isOdd, //from LM1881 datasheet --> 0 is even, 1 is odd
     input logic CLK, //internal boolean board 100 MHz clock
     input logic [11:0] data, // the output of the ADC is 12 bits
+    input logic adc_valid, // high for each new ADC result
     output logic [11:0] writtenData,
     output logic [5:0] dataRow,
     output logic [5:0] dataCol,
@@ -102,33 +103,28 @@ always_ff @ (posedge CLK) begin
         2'b01: begin // wait 11.7 us
             counter <= counter + 1;
             if (counter >= 1169) begin
-                state <= state + 1;
+                state <= 2'b10;
                 counter <= 0;
+                pixelCounter <= 0;
             end
         end
     
-        2'b10: begin //sample pixels
-            counter <= counter + 1;
-        
-            if (counter == 0) begin
+        2'b10: begin // capture each new ADC result exactly once
+            if (adc_valid) begin
                 writtenData <= data;
                 dataCol <= pixelCounter;
-                dataRow <= (2 * rowCounter) + parity;
-                valid <= 1;
-            end
-        
-            if (counter >= 99) begin
-                counter <= 0;
-            
-                if (pixelCounter >= 47) begin
+                dataRow <= {rowCounter, parity};
+                valid <= 1'b1;
+
+                if (pixelCounter == 47) begin
                     pixelCounter <= 0;
-                    state <= state + 1;
+                    state <= 2'b11;
                 end else begin
                     pixelCounter <= pixelCounter + 1;
                 end
             end
         end
-    
+
         2'b11: begin // row complete
             counter <= 0;
             
